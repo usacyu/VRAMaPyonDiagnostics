@@ -411,6 +411,10 @@ class DiagApp(ctk.CTk):
         self.minsize(560, 660)
         self.configure(fg_color=BG)
         ctk.set_appearance_mode("light")
+        _ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vramapyon_diag.ico")
+        if os.path.isfile(_ico):
+            self.iconbitmap(_ico)
+            self.after(200, lambda: self.iconbitmap(_ico))
 
         self._running = False
         self._gpu = {}
